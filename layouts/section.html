@@ -1,0 +1,19 @@
+{{ define "main" }}
+<main class="screen flat">
+  {{ partial "bar.html" . }}
+  <div class="desk page">
+    <section class="win">
+      <div class="win-bar"><span>{{ .Title }}</span></div>
+      <div class="win-body prose">
+        <h1>{{ .Title }}</h1>
+        <p>{{ .Description }}</p>
+        {{ range .RegularPages }}
+        <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        <p>{{ .Description }}</p>
+        {{ end }}
+        <p><a href="{{ .Site.Home.RelPermalink }}">Back to the front page</a></p>
+      </div>
+    </section>
+  </div>
+</main>
+{{ end }}

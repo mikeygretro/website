@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{- $t := cond .IsHome .Site.Title (printf "%s | %s" .Title .Site.Title) }}
+{{- $d := .Description | default .Site.Params.description }}
+<title>{{ $t }}</title>
+<meta name="description" content="{{ $d }}">
+{{ if ne .Kind "404" }}<link rel="canonical" href="{{ .Permalink }}">{{ end }}
+<meta property="og:title" content="{{ $t }}">
+<meta property="og:description" content="{{ $d }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="{{ "img/share.png" | absURL }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0055aa">
+<link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
+<link rel="preload" as="font" type="font/woff2" href="{{ "fonts/workbench.woff2" | relURL }}" crossorigin>
+<style>
+@font-face{font-family:Workbench;src:url({{ "fonts/workbench.woff2" | relURL }}) format("woff2");font-display:swap}
+@font-face{font-family:VT323;src:url({{ "fonts/vt323.woff2" | relURL }}) format("woff2");font-display:swap}
+</style>
+{{ with resources.Get "css/site.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
+{{ with resources.Get "js/screen.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}"></script>{{ end }}
+</head>
+<body>
+{{ block "main" . }}{{ end }}
+</body>
+</html>

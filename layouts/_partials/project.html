@@ -1,0 +1,12 @@
+<section class="win win-disk">
+  <div class="win-bar"><h2>{{ .Title }}</h2></div>
+  <div class="win-body">
+    {{- $disk := .Resources.Get .Params.disk }}
+    <a class="disk" href="{{ $disk.RelPermalink }}" download>{{ partial "disk.html" . }}<span>{{ .Params.disk }}</span></a>
+    <div>
+      <p>{{ .Description }}</p>
+      <p><a class="btn" href="{{ $disk.RelPermalink }}" download>Download the ADF ({{ .Params.disksize }})</a></p>
+      <p><a href="{{ .RelPermalink }}">What it needs and how to run it</a></p>
+    </div>
+  </div>
+</section>

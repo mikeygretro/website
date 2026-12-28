@@ -1,0 +1,9 @@
+baseURL = "https://mikeygretro.co.uk/"
+locale = "en-GB"
+title = "MikeyGRetro"
+disableKinds = ["taxonomy", "term", "RSS"]
+enableRobotsTXT = true
+
+[params]
+  description = "MikeyGRetro: Amiga games and demos on YouTube, and Amiga disks to download."
+  youtube = "https://www.youtube.com/@MikeyGRetro"

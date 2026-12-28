@@ -1,0 +1,20 @@
+{{ define "main" }}
+{{ $projects := where .Site.RegularPages "Section" "projects" }}
+{{ $latest := index $projects.ByDate.Reverse 0 }}
+{{ partial "back.html" $latest }}
+<main class="screen">
+  {{ partial "bar.html" . }}
+  <div class="desk">
+    <section class="win win-main">
+      <div class="win-bar"><span>Welcome</span></div>
+      <div class="win-body">
+        <h1>MikeyG<wbr>Retro</h1>
+        {{ .Content }}
+        <p><a class="btn" href="{{ .Site.Params.youtube }}">Watch on YouTube</a></p>
+        <p><a href="{{ "projects/" | relURL }}">All projects</a></p>
+      </div>
+    </section>
+    {{ partial "project.html" $latest }}
+  </div>
+</main>
+{{ end }}

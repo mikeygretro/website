@@ -1,0 +1,19 @@
+{{ define "main" }}
+{{ if .Params.image }}{{ partial "back.html" . }}{{ end }}
+<main class="screen{{ if not .Params.image }} flat{{ end }}">
+  {{ partial "bar.html" . }}
+  <div class="desk page">
+    <article class="win">
+      <div class="win-bar"><span>{{ .Title }}</span></div>
+      <div class="win-body prose">
+        <h1>{{ .Title }}</h1>
+        {{ with .Description }}<p>{{ . }}</p>{{ end }}
+        {{ with .Params.disk }}<p><a class="btn" href="{{ ($.Resources.Get .).RelPermalink }}" download>Download the ADF ({{ $.Params.disksize }})</a></p>{{ end }}
+        {{ .Content }}
+        {{ with .Params.image2 }}<img class="shot" src="{{ ($.Resources.Get .).RelPermalink }}" width="304" height="256" loading="lazy" alt="The demo running, with coloured lights reflected in the Thames.">{{ end }}
+        <p><a href="{{ .Parent.RelPermalink }}">{{ if .Parent.IsHome }}Back to the front page{{ else }}All {{ .Parent.Title | lower }}{{ end }}</a></p>
+      </div>
+    </article>
+  </div>
+</main>
+{{ end }}

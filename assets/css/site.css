@@ -1,0 +1,68 @@
+:root{--blue:#0055aa;--white:#fff;--ink:#000022;--orange:#ff8800;--pull:0px;--drop:min(62svh,84.2vw)}
+*{box-sizing:border-box}
+html{background:var(--ink);scrollbar-color:var(--white) var(--blue)}
+body{margin:0;color:var(--white);font:24px/1.3 VT323,ui-monospace,Menlo,monospace}
+img{image-rendering:pixelated}
+a{color:inherit;text-underline-offset:3px}
+a:hover{background:var(--orange);color:var(--ink)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+
+/* The demo sits on its own screen; the blue screen slides over it. */
+.back{position:fixed;inset:0;overflow:hidden;background:#000}
+.back img,.back canvas{position:absolute;top:0;left:0;width:100%;height:auto;display:block}
+.back canvas{image-rendering:pixelated;pointer-events:none}
+.screen{position:relative;margin-top:calc(var(--drop) + var(--pull));min-height:100svh;background:var(--blue);display:flex;flex-direction:column}
+.screen.flat{margin-top:0}
+.bar,.win-bar{background:var(--white);color:var(--blue);display:flex;align-items:center;justify-content:space-between}
+.bar{height:44px;padding-left:14px;border-top:4px solid #000;box-sizing:content-box;user-select:none;-webkit-user-select:none}
+.js .screen:not(.flat) .bar{cursor:grab;touch-action:none}
+.js .bar.held{cursor:grabbing}
+.bar-title{text-decoration:none;padding:10px 6px;margin-left:-6px;font:24px/1 Workbench,VT323,monospace}
+.depth{position:relative;width:52px;height:44px;border:0;border-left:4px solid var(--blue);background:var(--white);cursor:pointer;padding:0}
+.depth::before,.depth::after{content:"";position:absolute;width:20px;height:14px;border:3px solid var(--blue)}
+.depth::before{left:9px;top:9px;background:var(--ink)}
+.depth::after{left:18px;top:18px;background:var(--white)}
+.depth:hover{background:var(--orange)}
+
+.desk{flex:1;width:100%;max-width:1240px;margin:0 auto;padding:40px 24px 64px;display:grid;grid-template-columns:7fr 6fr;gap:36px;align-items:start;align-content:start}
+.desk.page{grid-template-columns:minmax(0,820px);justify-content:center}
+.win{border:4px solid var(--white);background:var(--blue);min-width:0}
+.win-disk{margin-top:56px}
+.win-bar{min-height:36px;padding:4px 10px}
+.win-bar>*{margin:0;font:20px/1.2 Workbench,VT323,monospace;background:var(--white);padding-right:12px}
+.win-bar::after{content:"";flex:1;height:14px;background:repeating-linear-gradient(var(--blue) 0 3px,var(--white) 3px 6px)}
+.win-body{padding:24px}
+.win-body p{margin:0 0 18px;max-width:58ch}
+.win-body>:last-child,.win-body div>:last-child{margin-bottom:0}
+h1{margin:0 0 16px;font:400 clamp(44px,6.4vw,84px)/.95 Workbench,VT323,monospace;text-wrap:balance}
+.win-disk .win-body{display:grid;grid-template-columns:auto 1fr;gap:24px}
+.disk{display:block;width:112px;text-align:center;text-decoration:none;align-self:start;padding:8px 4px}
+.disk svg{width:64px;height:64px;display:block;margin:0 auto 6px}
+.btn{display:inline-block;padding:10px 16px;background:var(--orange);color:var(--ink);text-decoration:none;border:3px solid var(--white);border-right-color:var(--ink);border-bottom-color:var(--ink)}
+.btn:hover{background:var(--white)}
+.btn:active{border-color:var(--ink) var(--white) var(--white) var(--ink)}
+.prose h1{font-size:clamp(38px,5.4vw,64px)}
+.prose h2{font:400 28px/1.1 Workbench,VT323,monospace;margin:32px 0 12px}
+.prose ul{padding-left:1.1em;margin:0 0 18px;max-width:58ch}
+.prose li{margin-bottom:6px}
+.prose li::marker{content:"* "}
+.prose code{font:inherit;background:var(--ink);padding:0 6px}
+.shot{display:block;width:100%;max-width:608px;height:auto;margin:28px 0;border:4px solid var(--ink)}
+
+.guru{min-height:100svh;background:#000;color:#ff4433;padding:24px;text-align:center}
+.guru div{border:8px solid currentColor;padding:24px;margin-bottom:28px}
+.guru h1{font:28px/1.2 VT323,monospace}
+.guru p{margin:0}
+@media (prefers-reduced-motion:no-preference){.guru div{animation:guru 2s steps(1) infinite}@keyframes guru{50%{border-color:#000}}}
+
+@media (max-width:860px){
+  .desk{grid-template-columns:minmax(0,1fr);padding:24px 14px 48px;gap:24px}
+  .win-disk{margin-top:0}
+  .win-body{padding:18px}
+}
+@media (max-width:460px){
+  .win-disk .win-body{grid-template-columns:1fr;gap:12px}
+  .disk{width:auto;justify-self:start;padding-left:0;display:none}
+  h1{font-size:clamp(40px,14.5vw,60px)}
+}
+.page .win-disk{margin-top:0}.intro p{margin:0}
